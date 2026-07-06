@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Proposal ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff5f8a,#ffb6c1,#ffe6ec);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.container{
+text-align:center;
+z-index:10;
+padding:20px;
+}
+
+h1{
+font-size:2rem;
+font-weight:bold;
+color:white;
+text-shadow:2px 2px 8px red;
+margin-bottom:40px;
+}
+
+.buttons{
+position:relative;
+width:320px;
+height:180px;
+margin:auto;
+}
+
+button{
+font-size:22px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+#yes{
+background:#28a745;
+color:white;
+position:absolute;
+left:40px;
+top:60px;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ff3333;
+color:white;
+position:absolute;
+right:40px;
+top:60px;
+}
+
+#result{
+display:none;
+font-size:3rem;
+font-weight:bold;
+color:white;
+text-shadow:0 0 20px red;
+animation:pop .8s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.confetti{
+position:absolute;
+font-size:30px;
+animation:blast 3s linear forwards;
+}
+
+@keyframes blast{
+0%{
+transform:translate(0,0) scale(.5);
+opacity:1;
+}
+100%{
+transform:
+translate(calc(-300px + 600px * var(--x)),
+calc(-300px + 600px * var(--y)))
+rotate(720deg);
+opacity:0;
+}
+}
+
+.gift{
+font-size:80px;
+display:none;
+animation:dance .6s infinite;
+margin-top:20px;
+}
+
+@keyframes dance{
+0%{transform:rotate(-12deg);}
+50%{transform:rotate(12deg);}
+100%{transform:rotate(-12deg);}
+}
+
+.graffiti{
+position:absolute;
+font-size:35px;
+font-weight:bold;
+color:white;
+animation:fade 3s forwards;
+pointer-events:none;
+}
+
+@keyframes fade{
+0%{
+opacity:0;
+transform:scale(.5);
+}
+20%{
+opacity:1;
+}
+100%{
+opacity:0;
+transform:scale(1.5);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="question">
+❤️ RAVINA,<br>WILL YOU LOVE ME ? ❤️
+</h1>
+
+<div class="buttons" id="buttons">
+
+<button id="yes">YES 💖</button>
+
+<button id="no">NO 😅</button>
+
+</div>
+
+<div id="result">
+I LOVE YOU ❤️
+</div>
+
+<div class="gift" id="gift">🎁💃🎁</div>
+
+</div>
+
+<script>
+
+// Floating hearts
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(createHeart,300);
+
+// Move NO button
+
+const no=document.getElementById("no");
+
+function moveButton(){
+
+let maxX=window.innerWidth-120;
+let maxY=window.innerHeight-80;
+
+let x=Math.random()*maxX;
+let y=Math.random()*maxY;
+
+no.style.left=x+"px";
+no.style.top=y+"px";
+no.style.right="auto";
+
+}
+
+no.addEventListener("mouseover",moveButton);
+no.addEventListener("touchstart",function(e){
+e.preventDefault();
+moveButton();
+});
+
+no.addEventListener("click",function(e){
+e.preventDefault();
+moveButton();
+});
+
+// YES
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("buttons").style.display="none";
+
+document.getElementById("question").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("gift").style.display="block";
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+let emojis=["🎉","🎊","❤️","💖","✨","💘","💕","🥰","💝"];
+
+c.className="confetti";
+c.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+c.style.left=window.innerWidth/2+"px";
+c.style.top=window.innerHeight/2+"px";
+
+c.style.setProperty("--x",Math.random());
+c.style.setProperty("--y",Math.random());
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),3000);
+
+}
+
+// Graffiti
+
+let texts=[
+"LOVE ❤️",
+"FOREVER 💕",
+"MY HEART 💖",
+"YOU + ME ❤️",
+"😘",
+"💘",
+"💞",
+"🥰"
+];
+
+for(let i=0;i<40;i++){
+
+let t=document.createElement("div");
+
+t.className="graffiti";
+t.innerHTML=texts[Math.floor(Math.random()*texts.length)];
+
+t.style.left=Math.random()*100+"vw";
+t.style.top=Math.random()*100+"vh";
+t.style.transform="rotate("+(Math.random()*360)+"deg)";
+
+document.body.appendChild(t);
+
+setTimeout(()=>t.remove(),3000);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
